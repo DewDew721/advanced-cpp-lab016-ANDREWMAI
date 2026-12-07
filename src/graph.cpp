@@ -33,9 +33,7 @@ bool Graph::addVertex(const Vertex& vertex) {
 }
 
 bool Graph::addEdge(const Vertex& from, const Vertex& to, int weight) {
-    if (adjacency_.find(from) == adjacency_.end() || adjacency_.find(to) == adjacency_.end()) {
-        return false; // One or both vertices do not exist
-    }
+    
     adjacency_[from][to] = weight; // Add edge with weight
     return true;
 }
@@ -95,7 +93,7 @@ int Graph::weight(const Vertex& from, const Vertex& to) const {
         throw std::invalid_argument("One or both vertices do not exist");
     }
     if (adjacency_.at(from).find(to) == adjacency_.at(from).end()) {
-        throw std::invalid_argument("Edge does not exist");
+        return 0; // Edge does not exist
     }
     return adjacency_.at(from).at(to);
 }
@@ -260,7 +258,7 @@ std::vector<Graph::Vertex> Graph::shortestPath(const Vertex& from, const Vertex&
             }
         }
     }
-    throw std::runtime_error("No path found");
+    return {}; // No path found
 }
 
 std::vector<std::vector<Graph::Vertex>> Graph::stronglyConnectedComponents() const {
