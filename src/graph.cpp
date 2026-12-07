@@ -33,8 +33,8 @@ bool Graph::addVertex(const Vertex& vertex) {
 }
 
 bool Graph::addEdge(const Vertex& from, const Vertex& to, int weight) {
-    if (adjacency_.find(from) == adjacency_.end() && adjacency_.find(to) == adjacency_.end()) {
-        return false; // One or both vertices do not exist
+    if (containsEdge(from, to)) {
+        return false; // Edge already exists
     }
 
     adjacency_[from][to] = weight; // Add edge with weight
@@ -70,7 +70,7 @@ bool Graph::containsVertex(const Vertex& vertex) const {
 }
 
 bool Graph::containsEdge(const Vertex& from, const Vertex& to) const {
-    if (adjacency_.find(from) == adjacency_.end() || adjacency_.find(to) == adjacency_.end()) {
+    if (adjacency_.find(from) == adjacency_.end() && adjacency_.find(to) == adjacency_.end()) {
         return false; // One or both vertices do not exist
     }
     return adjacency_.at(from).find(to) != adjacency_.at(from).end();
