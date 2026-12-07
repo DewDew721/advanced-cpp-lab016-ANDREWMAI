@@ -33,7 +33,10 @@ bool Graph::addVertex(const Vertex& vertex) {
 }
 
 bool Graph::addEdge(const Vertex& from, const Vertex& to, int weight) {
-    
+    if (adjacency_.find(from) == adjacency_.end() && adjacency_.find(to) == adjacency_.end()) {
+        return false; // One or both vertices do not exist
+    }
+
     adjacency_[from][to] = weight; // Add edge with weight
     return true;
 }
@@ -78,7 +81,7 @@ bool Graph::containsEdge(const Vertex& from, const Vertex& to) const {
 std::vector<Graph::Vertex> Graph::neighbors(const Vertex& vertex) const {
    
     if (adjacency_.find(vertex) == adjacency_.end()) {
-        throw std::invalid_argument("Vertex does not exist");
+        return {}; // Vertex does not exist
     }
     std::vector<Vertex> result;
     for (const auto& [neighbor, _] : adjacency_.at(vertex)) {
@@ -101,7 +104,7 @@ int Graph::weight(const Vertex& from, const Vertex& to) const {
 std::size_t Graph::inDegree(const Vertex& vertex) const {
     
     if (adjacency_.find(vertex) == adjacency_.end()) {
-        throw std::invalid_argument("Vertex does not exist");
+       return 0; // Vertex does not exist
     }
     std::size_t count = 0;
     for (const auto& [from, neighbors] : adjacency_) {
@@ -114,7 +117,7 @@ std::size_t Graph::inDegree(const Vertex& vertex) const {
 
 std::size_t Graph::outDegree(const Vertex& vertex) const {
     if (adjacency_.find(vertex) == adjacency_.end()) {
-        throw std::invalid_argument("Vertex does not exist");
+        return 0; // Vertex does not exist
     }
     return adjacency_.at(vertex).size();
 }
