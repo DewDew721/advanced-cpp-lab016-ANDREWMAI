@@ -70,8 +70,8 @@ bool Graph::containsVertex(const Vertex& vertex) const {
 }
 
 bool Graph::containsEdge(const Vertex& from, const Vertex& to) const {
-    if (adjacency_.find(from) == adjacency_.end() && adjacency_.find(to) == adjacency_.end()) {
-        return false; // One or both vertices do not exist
+    if (!containsVertex(from)){
+        return false;
     }
     return adjacency_.at(from).find(to) != adjacency_.at(from).end();
     
